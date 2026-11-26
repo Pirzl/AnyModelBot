@@ -7,6 +7,7 @@ import fs from "node:fs";
 import path from "node:path";
 import zlib from "node:zlib";
 import { safeRelPath } from "../domain/paths.js";
+import { renameWithRetry } from "../domain/rename.js";
 import { LIMITS } from "./format.js";
 
 export interface BundleFile {
@@ -53,7 +54,8 @@ export function unpackTo(buf: Buffer, dest: string): void {
       fs.writeFileSync(out, f.data);
     }
     try {
-      fs.renameSync(tmp, dest);
+      // 目录刚写完，杀毒软件可能还占着：重试一段时间（见 domain/rename.ts）
+      renameWithRetry(tmp, dest, 100);
     } catch (e) {
       // 另一个并发的解包抢先了：内容一样，用它的
       if (!fs.existsSync(dest)) throw e;

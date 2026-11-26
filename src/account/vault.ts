@@ -12,6 +12,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { t } from "../i18n/index.js";
 import { logger } from "../log.js";
+import { renameWithRetry } from "../domain/rename.js";
 
 const log = logger("account");
 
@@ -82,7 +83,9 @@ export class AccountVault {
     fs.mkdirSync(path.dirname(this.file), { recursive: true });
     const tmp = `${this.file}.${process.pid}.tmp`;
     fs.writeFileSync(tmp, JSON.stringify(shape) + "\n", { mode: 0o600 });
-    fs.renameSync(tmp, this.file);
+    // Windows 上杀毒软件（Defender、McAfee）会短暂占用刚写好的临时文件，改名会报 EPERM。
+    // 这里重试一会儿：账户文件写不进去会让整次登录失败，凭据其实已经拿到了。
+    renameWithRetry(tmp, this.file);
   }
 
   clear(): void {

@@ -12,6 +12,7 @@ import { logger } from "../log.js";
 import { appSkill } from "./app-skill.js";
 import { UserSkills } from "../skills/service.js";
 import { safeRelPath } from "../domain/paths.js";
+import { renameWithRetry } from "../domain/rename.js";
 import type { BotCatalog, CatalogEntry } from "./catalog.js";
 import { LIMITS, localized, samplePath, type BotAppRef } from "./format.js";
 import { RESERVED_SKILLS } from "../skills/archive.js";
@@ -111,7 +112,8 @@ export class BotInstaller {
     for (const old of previous) if (!installed.includes(old)) fs.rmSync(path.join(dest, old), { recursive: true, force: true });
     for (const [tmp, final] of staged) {
       fs.rmSync(final, { recursive: true, force: true });
-      fs.renameSync(tmp, final);
+      // 刚写完的目录可能被杀毒软件占着（Win 上 EPERM），重试一段时间
+      renameWithRetry(tmp, final, 100);
     }
     return installed;
   }

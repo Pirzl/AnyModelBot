@@ -23,6 +23,7 @@
     "init": "tsx src/cli/init.ts",
     "weixin:login": "tsx src/cli/weixin-login.ts",
     "bot": "tsx src/cli/amb-bot.ts",
+    "agentmail": "tsx src/cli/agentmail.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
     "docs:check": "node scripts/check-readme.mjs",
@@ -44,11 +45,13 @@
   "dependencies": {
     "@larksuiteoapi/node-sdk": "1.76.0",
     "@modelcontextprotocol/client": "2.2.0",
+    "agentmail": "0.5.54",
     "electron-updater": "6.8.12",
     "htm": "^3.1.1",
     "preact": "^11.0.2",
     "qrcode": "^1.5.4",
     "qrcode-terminal": "^0.12.0",
+    "svix": "2.11.1",
     "ws": "8.22.0",
     "yaml": "2.9.1",
     "yauzl": "3.4.0"
