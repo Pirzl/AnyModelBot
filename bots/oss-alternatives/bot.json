@@ -1,0 +1,124 @@
+{
+  "id": "oss-alternatives",
+  "version": "1.0.0",
+  "minAppVersion": "0.1.49",
+  "name": {
+    "zh-CN": "开源替代与重建",
+    "zh-TW": "開源替代與重建",
+    "en": "Open-source alternatives",
+    "ja": "オープンソース代替",
+    "ko": "오픈소스 대체안",
+    "ru": "Открытые аналоги",
+    "es": "Alternativas open source",
+    "pt": "Alternativas open source",
+    "tr": "Açık kaynak alternatif"
+  },
+  "summary": {
+    "zh-CN": "找一个 app 或网站的开源替代，并整理可照做的干净重建方案。",
+    "zh-TW": "找一個 App 或網站的開源替代，並整理可照做的乾淨重建方案。",
+    "en": "Open-source alternatives to an app or website, plus a clean-room rebuild plan.",
+    "ja": "アプリやサイトのオープンソース代替を探し、クリーンルームでの再実装案をまとめます。",
+    "ko": "앱이나 웹사이트의 오픈소스 대안과 클린룸 재구현 계획을 정리합니다.",
+    "ru": "Открытые аналоги приложению или сайту и план чистой пересборки.",
+    "es": "Alternativas open source y plan de reimplementación limpia para una app o web.",
+    "pt": "Alternativas open source e plano de reimplementação limpa para app ou site.",
+    "tr": "Uygulama veya site için açık kaynak alternatif ve temiz yeniden yazım planı."
+  },
+  "about": {
+    "zh-CN": [
+      "找出已经能替代这款 app 或网站的开源项目，并核对许可证",
+      "把产品做了什么整理成团队可以从零实现的规格",
+      "拒绝复制专有代码、素材和付费功能，并说明原因"
+    ],
+    "zh-TW": [
+      "找出已經能替代這款 App 或網站的開源專案，並核對授權條款",
+      "把產品做了什麼整理成團隊可以從零實作的規格",
+      "拒絕複製專有程式碼、素材和付費功能，並說明原因"
+    ],
+    "en": [
+      "Find open-source projects that already replace the app or site you name, with license checks",
+      "Turn what a product does into a feature spec your team can build from scratch",
+      "Say no to copying proprietary code, assets or paid features, and explain why"
+    ],
+    "ja": [
+      "すでに代替できるオープンソースを探し、ライセンスを確認します",
+      "製品の挙動を、チームがゼロから作れる仕様にまとめます",
+      "専有コード・素材・有料機能のコピーは断り、理由を説明します"
+    ],
+    "ko": [
+      "이미 대체할 수 있는 오픈소스 프로젝트를 찾아 라이선스를 확인합니다",
+      "제품이 하는 일을 팀이 처음부터 만들 수 있는 명세로 정리합니다",
+      "독점 코드·자산·유료 기능 복제는 거절하고 이유를 설명합니다"
+    ],
+    "ru": [
+      "Находит открытые проекты, которые уже заменяют приложение или сайт, и проверяет лицензии",
+      "Превращает поведение продукта в спецификацию, которую команда может сделать с нуля",
+      "Отказывается копировать закрытый код, ресурсы и платные функции и объясняет почему"
+    ],
+    "es": [
+      "Encuentra proyectos open source que ya sustituyen esa app o web, con revisión de licencias",
+      "Convierte lo que hace un producto en una especificación que tu equipo puede construir desde cero",
+      "Se niega a copiar código, assets o funciones de pago ajenas, y explica por qué"
+    ],
+    "pt": [
+      "Encontra projetos de código aberto que já substituem o app ou site, com checagem de licenças",
+      "Transforma o que um produto faz em uma especificação que sua equipe pode construir do zero",
+      "Recusa copiar código, assets ou funções pagas de terceiros, e explica por quê"
+    ],
+    "tr": [
+      "Adını verdiğiniz uygulama veya sitenin yerini alan açık kaynak projeleri bulur, lisanslarını denetler",
+      "Bir ürünün ne yaptığını, ekibinizin sıfırdan kurabileceği bir şartnameye çevirir",
+      "Başkasının özel kodunu, varlıklarını veya ücretli özelliklerini kopyalamayı reddeder ve nedenini açıklar"
+    ]
+  },
+  "avatar": "code",
+  "permissions": ["workspace-write", "network"],
+  "starters": {
+    "zh-CN": [
+      "找 Figma 的开源替代并核对许可证",
+      "为一个笔记应用写干净重建的规格",
+      "竞争对手网站里哪些部分不能照搬？"
+    ],
+    "zh-TW": [
+      "找 Figma 的開源替代並核對授權條款",
+      "為一個筆記 App 寫乾淨重建的規格",
+      "競爭對手網站裡哪些部分不能照抄？"
+    ],
+    "en": [
+      "Find open-source alternatives to Figma and check their licenses",
+      "Write a clean-room spec for a notes app",
+      "Which parts of a competitor's site can't be copied?"
+    ],
+    "ja": [
+      "Figma のオープンソース代替を探してライセンスを確認して",
+      "ノートアプリのクリーンルーム仕様を書いて",
+      "競合サイトのどこをそのまま使えない？"
+    ],
+    "ko": [
+      "Figma의 오픈소스 대안을 찾고 라이선스를 확인해 줘",
+      "노트 앱의 클린룸 명세를 작성해 줘",
+      "경쟁사 사이트에서 그대로 가져오면 안 되는 부분은?"
+    ],
+    "ru": [
+      "Найди открытые аналоги Figma и проверь лицензии",
+      "Напиши спецификацию чистой пересборки приложения заметок",
+      "Что на сайте конкурента нельзя копировать?"
+    ],
+    "es": [
+      "Busca alternativas open source a Figma y revisa sus licencias",
+      "Escribe la especificación limpia de una app de notas",
+      "¿Qué partes de la web de un competidor no se pueden copiar?"
+    ],
+    "pt": [
+      "Busque alternativas open source ao Figma e revise as licenças",
+      "Escreva a especificação limpa de um app de notas",
+      "Que partes do site de um concorrente não podem ser copiadas?"
+    ],
+    "tr": [
+      "Figma için açık kaynak alternatifleri bul ve lisanslarını denetle",
+      "Bir not uygulaması için temiz oda şartnamesi yaz",
+      "Bir rakibin sitesinde neler kopyalanamaz?"
+    ]
+  },
+  "skills": []
+}

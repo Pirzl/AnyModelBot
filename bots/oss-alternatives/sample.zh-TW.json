@@ -1,0 +1,61 @@
+{
+  "title": "開源替代與乾淨重建",
+  "selectedId": "analytics",
+  "view": "candidates",
+  "projects": [
+    {
+      "id": "analytics",
+      "target": "Google Analytics",
+      "url": "https://analytics.google.com",
+      "kind": "web",
+      "status": "ready",
+      "verdict": "alternative",
+      "summary": "已有開源專案涵蓋造訪、事件和面板，不需要自己重建。",
+      "candidates": [
+        { "name": "Umami", "license": "MIT", "url": "https://github.com/umami-software/umami", "replaces": "帶面板的網站分析", "fit": "strong", "note": "應用和資料庫一個容器；內建自訂事件。" },
+        { "name": "Plausible", "license": "AGPL-3.0", "url": "https://github.com/plausible/analytics", "replaces": "無 Cookie 的分析", "fit": "strong", "note": "AGPL：作為服務提供時要公開你的改動。" },
+        { "name": "Matomo", "license": "GPL-3.0", "url": "https://github.com/matomo-org/matomo", "replaces": "報表更完整的分析", "fit": "partial", "note": "功能更多，維護也更多。" }
+      ],
+      "features": [
+        { "name": "頁面瀏覽計數", "source": "public-docs", "evidence": "公開的埋點指南：每次路由變化呼叫一次。", "build": "自己的 /collect 介面，收站點 id、路徑和來源。" },
+        { "name": "自訂事件", "source": "public-docs", "evidence": "事件文件：一個名稱加若干參數。", "build": "同一張事件表，驗證名稱和最多 20 個參數。" },
+        { "name": "造訪面板", "source": "public-ui", "evidence": "總覽截圖：訪客、頁面、來源。", "build": "依日期範圍做三條彙總查詢。" }
+      ],
+      "plan": [
+        { "step": "1", "text": "想要單一 Docker 映像就選 Umami；需要更完整的報表用 Plausible。" },
+        { "step": "2", "text": "把現在統計的事件寫下來，名稱定死。" },
+        { "step": "3", "text": "和現用工具並跑兩週，比較數字。" }
+      ],
+      "risks": [
+        "不要重用原產品的埋點腳本和介面文案。",
+        "歷史資料不會自己遷移：切換前先定好要保留什麼。"
+      ],
+      "sample": true,
+      "updatedAt": "2026-11-24T09:20:00Z"
+    },
+    {
+      "id": "design-clean-room",
+      "target": "Figma（內部重建）",
+      "url": "https://www.figma.com",
+      "kind": "app",
+      "status": "researching",
+      "verdict": "clean-room",
+      "summary": "Penpot 已經能涵蓋。團隊仍想做自己的工具時，這些是可以用自己的程式碼實作的可觀察行為。",
+      "candidates": [
+        { "name": "Penpot", "license": "MPL-2.0", "url": "https://github.com/penpot/penpot", "replaces": "瀏覽器裡的協同設計", "fit": "strong", "note": "可自架；MPL 按檔案生效，不按專案。" }
+      ],
+      "features": [
+        { "name": "共享畫布", "source": "public-ui", "evidence": "多人同時編輯，能看到彼此的光標。", "build": "一份 CRDT 文件，加上 WebSocket 在線狀態。" },
+        { "name": "可重用元件", "source": "public-docs", "evidence": "元件與變體的文件。", "build": "節點樹，引用一份主定義。" }
+      ],
+      "plan": [
+        { "step": "1", "text": "先做畫布、形狀和文字；留言放到後面。" }
+      ],
+      "risks": [
+        ".fig 是專有格式：不要解析它來複製內容。"
+      ],
+      "sample": true,
+      "updatedAt": "2026-11-25T16:05:00Z"
+    }
+  ]
+}

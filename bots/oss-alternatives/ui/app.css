@@ -1,0 +1,7 @@
+/* Solo estructura. Colores, espaciado y tamaños salen de los tokens del sistema de diseño. */
+.oa-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-2); align-items: end; }
+.oa-list { margin: 0; padding-inline-start: var(--space-4); display: grid; gap: var(--space-1); }
+
+@media (max-width: 560px) {
+  .oa-form { grid-template-columns: minmax(0, 1fr); }
+}

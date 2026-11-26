@@ -1,0 +1,61 @@
+{
+  "title": "Alternativas y reconstrucción limpia",
+  "selectedId": "analytics",
+  "view": "candidates",
+  "projects": [
+    {
+      "id": "analytics",
+      "target": "Google Analytics",
+      "url": "https://analytics.google.com",
+      "kind": "web",
+      "status": "ready",
+      "verdict": "alternative",
+      "summary": "Ya hay proyectos open source que cubren visitas, eventos y paneles; no hace falta reconstruir nada.",
+      "candidates": [
+        { "name": "Umami", "license": "MIT", "url": "https://github.com/umami-software/umami", "replaces": "Analítica web con paneles", "fit": "strong", "note": "Un solo contenedor para app y base de datos; incluye eventos personalizados." },
+        { "name": "Plausible", "license": "AGPL-3.0", "url": "https://github.com/plausible/analytics", "replaces": "Analítica sin cookies", "fit": "strong", "note": "AGPL: si lo ofreces como servicio, publica tus cambios." },
+        { "name": "Matomo", "license": "GPL-3.0", "url": "https://github.com/matomo-org/matomo", "replaces": "Analítica con informes amplios", "fit": "partial", "note": "Más funciones y más mantenimiento." }
+      ],
+      "features": [
+        { "name": "Conteo de páginas vistas", "source": "public-docs", "evidence": "Guía pública de etiquetado: una llamada por cambio de ruta.", "build": "Endpoint propio /collect con id de sitio, ruta y referente." },
+        { "name": "Eventos personalizados", "source": "public-docs", "evidence": "Documentación de eventos: un nombre y parámetros.", "build": "Misma tabla de eventos, validando nombre y hasta 20 parámetros." },
+        { "name": "Panel de visitas", "source": "public-ui", "evidence": "Captura de la vista general: visitantes, páginas, fuentes.", "build": "Tres consultas agregadas por rango de fechas." }
+      ],
+      "plan": [
+        { "step": "1", "text": "Elige Umami si quieres una única imagen Docker; Plausible si el equipo necesita informes más ricos." },
+        { "step": "2", "text": "Anota los eventos que se miden hoy y congela sus nombres." },
+        { "step": "3", "text": "Déjalo dos semanas junto a la herramienta actual y compara las cifras." }
+      ],
+      "risks": [
+        "No reutilices el script de seguimiento ni los textos de la interfaz del original.",
+        "El histórico no se migra solo: decide qué se conserva antes de cambiar."
+      ],
+      "sample": true,
+      "updatedAt": "2026-11-24T09:20:00Z"
+    },
+    {
+      "id": "design-clean-room",
+      "target": "Figma (reimplementación interna)",
+      "url": "https://www.figma.com",
+      "kind": "app",
+      "status": "researching",
+      "verdict": "clean-room",
+      "summary": "Penpot ya cubre el caso. Si aun así el equipo quiere su propia herramienta, este es el comportamiento observable a implementar con código propio.",
+      "candidates": [
+        { "name": "Penpot", "license": "MPL-2.0", "url": "https://github.com/penpot/penpot", "replaces": "Diseño colaborativo en el navegador", "fit": "strong", "note": "Se puede autoalojar; MPL es por archivo, no por proyecto." }
+      ],
+      "features": [
+        { "name": "Lienzo compartido", "source": "public-ui", "evidence": "Varias personas editan a la vez y ven los cursores de los demás.", "build": "Un documento CRDT y presencia por WebSocket." },
+        { "name": "Componentes reutilizables", "source": "public-docs", "evidence": "Documentación de componentes y variantes.", "build": "Árbol de nodos con referencias a una definición maestra." }
+      ],
+      "plan": [
+        { "step": "1", "text": "Empieza por lienzo, formas y texto; deja los comentarios para después." }
+      ],
+      "risks": [
+        "El formato .fig es propietario: no lo parsees para copiar contenido."
+      ],
+      "sample": true,
+      "updatedAt": "2026-11-25T16:05:00Z"
+    }
+  ]
+}

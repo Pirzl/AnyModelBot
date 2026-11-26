@@ -1,0 +1,61 @@
+{
+  "title": "Alternatifler ve temiz yeniden yazım",
+  "selectedId": "analytics",
+  "view": "candidates",
+  "projects": [
+    {
+      "id": "analytics",
+      "target": "Google Analytics",
+      "url": "https://analytics.google.com",
+      "kind": "web",
+      "status": "ready",
+      "verdict": "alternative",
+      "summary": "Ziyaretler, olaylar ve paneller için açık kaynak projeler yeterli; sıfırdan kurmaya gerek yok.",
+      "candidates": [
+        { "name": "Umami", "license": "MIT", "url": "https://github.com/umami-software/umami", "replaces": "Panelli web analitiği", "fit": "strong", "note": "Uygulama ve veritabanı tek konteynerde; özel olaylar dahil." },
+        { "name": "Plausible", "license": "AGPL-3.0", "url": "https://github.com/plausible/analytics", "replaces": "Çerezsiz analitik", "fit": "strong", "note": "AGPL: hizmet olarak sunarsanız değişiklikleri yayınlayın." },
+        { "name": "Matomo", "license": "GPL-3.0", "url": "https://github.com/matomo-org/matomo", "replaces": "Ayrıntılı raporlu analitik", "fit": "partial", "note": "Daha çok özellik, daha çok bakım." }
+      ],
+      "features": [
+        { "name": "Sayfa görüntüleme sayımı", "source": "public-docs", "evidence": "Herkese açık etiketleme kılavuzu: rota değişiminde bir çağrı.", "build": "Kendi /collect uç noktası: site kimliği, yol ve yönlendiren." },
+        { "name": "Özel olaylar", "source": "public-docs", "evidence": "Olay belgeleri: bir ad ve parametreler.", "build": "Aynı olay tablosu; ad ve en fazla 20 parametre doğrulanır." },
+        { "name": "Ziyaret paneli", "source": "public-ui", "evidence": "Genel görünüm ekran görüntüsü: ziyaretçiler, sayfalar, kaynaklar.", "build": "Tarih aralığına göre üç toplu sorgu." }
+      ],
+      "plan": [
+        { "step": "1", "text": "Tek Docker imajı için Umami, daha zengin rapor için Plausible." },
+        { "step": "2", "text": "Bugün ölçtüğünüz olayları yazın ve adlarını sabitleyin." },
+        { "step": "3", "text": "İki hafta mevcut araçla yan yana çalıştırıp sayıları karşılaştırın." }
+      ],
+      "risks": [
+        "Orijinalin izleme betiğini ve arayüz metinlerini yeniden kullanmayın.",
+        "Geçmiş kendiliğinden taşınmaz: geçmeden önce neyin kalacağına karar verin."
+      ],
+      "sample": true,
+      "updatedAt": "2026-11-24T09:20:00Z"
+    },
+    {
+      "id": "design-clean-room",
+      "target": "Figma (şirket içi yeniden yazım)",
+      "url": "https://www.figma.com",
+      "kind": "app",
+      "status": "researching",
+      "verdict": "clean-room",
+      "summary": "Penpot bu işi karşılıyor. Yine de kendi aracınızı istiyorsanız, kendi kodunuzla kuracağınız gözlenebilir davranışlar bunlar.",
+      "candidates": [
+        { "name": "Penpot", "license": "MPL-2.0", "url": "https://github.com/penpot/penpot", "replaces": "Tarayıcıda ortak tasarım", "fit": "strong", "note": "Kendi sunucunuzda barındırılabilir; MPL proje değil dosya bazında." }
+      ],
+      "features": [
+        { "name": "Ortak tuval", "source": "public-ui", "evidence": "Birkaç kişi aynı anda düzenler ve birbirinin imlecini görür.", "build": "Tek bir CRDT belgesi ve WebSocket üzerinden varlık." },
+        { "name": "Yeniden kullanılabilir bileşenler", "source": "public-docs", "evidence": "Bileşen ve varyant belgeleri.", "build": "Ana tanıma referans veren düğüm ağacı." }
+      ],
+      "plan": [
+        { "step": "1", "text": "Tuval, şekiller ve metinle başlayın; yorumlar sonra." }
+      ],
+      "risks": [
+        ".fig biçimi kapalı: içerik kopyalamak için ayrıştırmayın."
+      ],
+      "sample": true,
+      "updatedAt": "2026-11-25T16:05:00Z"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "type": "object",
+  "properties": {
+    "title": { "type": "string" },
+    "projects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "target": { "type": "string", "minLength": 1 },
+          "url": { "type": "string" },
+          "kind": { "enum": ["app", "web"] },
+          "status": { "enum": ["researching", "ready", "blocked"] },
+          "verdict": { "enum": ["alternative", "clean-room", "not-allowed"] },
+          "summary": { "type": "string" },
+          "candidates": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": { "type": "string", "minLength": 1 },
+                "license": { "type": "string" },
+                "url": { "type": "string" },
+                "replaces": { "type": "string" },
+                "fit": { "enum": ["strong", "partial", "weak"] },
+                "note": { "type": "string" }
+              },
+              "required": ["name"]
+            }
+          },
+          "features": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": { "type": "string", "minLength": 1 },
+                "source": { "enum": ["public-docs", "public-ui"] },
+                "evidence": { "type": "string" },
+                "build": { "type": "string" }
+              },
+              "required": ["name"]
+            }
+          },
+          "plan": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "step": { "type": "string", "minLength": 1 },
+                "text": { "type": "string" }
+              },
+              "required": ["step"]
+            }
+          },
+          "risks": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "sample": { "type": "boolean" },
+          "updatedAt": { "type": "string" }
+        },
+        "required": ["id", "target", "status"]
+      }
+    },
+    "selectedId": { "type": "string" },
+    "view": { "enum": ["candidates", "spec"] }
+  },
+  "required": ["title", "projects"]
+}

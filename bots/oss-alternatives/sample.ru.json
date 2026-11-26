@@ -1,0 +1,61 @@
+{
+  "title": "Аналоги и чистая пересборка",
+  "selectedId": "analytics",
+  "view": "candidates",
+  "projects": [
+    {
+      "id": "analytics",
+      "target": "Google Analytics",
+      "url": "https://analytics.google.com",
+      "kind": "web",
+      "status": "ready",
+      "verdict": "alternative",
+      "summary": "Открытые проекты уже закрывают визиты, события и панели, так что пересобирать нечего.",
+      "candidates": [
+        { "name": "Umami", "license": "MIT", "url": "https://github.com/umami-software/umami", "replaces": "Веб-аналитика с панелями", "fit": "strong", "note": "Один контейнер для приложения и базы; свои события включены." },
+        { "name": "Plausible", "license": "AGPL-3.0", "url": "https://github.com/plausible/analytics", "replaces": "Аналитика без cookie", "fit": "strong", "note": "AGPL: если предлагаете как сервис, публикуйте изменения." },
+        { "name": "Matomo", "license": "GPL-3.0", "url": "https://github.com/matomo-org/matomo", "replaces": "Аналитика с подробными отчётами", "fit": "partial", "note": "Больше возможностей — больше обслуживания." }
+      ],
+      "features": [
+        { "name": "Подсчёт просмотров", "source": "public-docs", "evidence": "Публичное руководство: один вызов на смену маршрута.", "build": "Свой /collect: id сайта, путь и источник." },
+        { "name": "Свои события", "source": "public-docs", "evidence": "Документация событий: имя и параметры.", "build": "Та же таблица событий, проверка имени и до 20 параметров." },
+        { "name": "Панель посещений", "source": "public-ui", "evidence": "Скриншот обзора: посетители, страницы, источники.", "build": "Три агрегатных запроса за период." }
+      ],
+      "plan": [
+        { "step": "1", "text": "Umami для одного образа Docker, Plausible — если нужны подробные отчёты." },
+        { "step": "2", "text": "Выпишите события, которые измеряете сейчас, и закрепите имена." },
+        { "step": "3", "text": "Две недели параллельно с текущим инструментом и сравните цифры." }
+      ],
+      "risks": [
+        "Не используйте скрипт отслеживания и тексты интерфейса оригинала.",
+        "История сама не переносится: решите, что сохранить, до перехода."
+      ],
+      "sample": true,
+      "updatedAt": "2026-11-24T09:20:00Z"
+    },
+    {
+      "id": "design-clean-room",
+      "target": "Figma (внутренняя пересборка)",
+      "url": "https://www.figma.com",
+      "kind": "app",
+      "status": "researching",
+      "verdict": "clean-room",
+      "summary": "Penpot уже закрывает задачу. Если команде всё же нужен свой инструмент, вот наблюдаемое поведение для собственной реализации.",
+      "candidates": [
+        { "name": "Penpot", "license": "MPL-2.0", "url": "https://github.com/penpot/penpot", "replaces": "Совместный дизайн в браузере", "fit": "strong", "note": "Можно развернуть у себя; MPL действует на файл, не на проект." }
+      ],
+      "features": [
+        { "name": "Общий холст", "source": "public-ui", "evidence": "Несколько человек правят одновременно и видят курсоры друг друга.", "build": "Один CRDT-документ и присутствие по WebSocket." },
+        { "name": "Переиспользуемые компоненты", "source": "public-docs", "evidence": "Документация по компонентам и вариантам.", "build": "Дерево узлов со ссылкой на мастер-определение." }
+      ],
+      "plan": [
+        { "step": "1", "text": "Начните с холста, фигур и текста; комментарии потом." }
+      ],
+      "risks": [
+        "Формат .fig закрытый: не разбирайте его, чтобы копировать содержимое."
+      ],
+      "sample": true,
+      "updatedAt": "2026-11-25T16:05:00Z"
+    }
+  ]
+}

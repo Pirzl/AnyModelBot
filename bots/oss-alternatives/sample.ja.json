@@ -1,0 +1,61 @@
+{
+  "title": "代替とクリーンルーム再実装",
+  "selectedId": "analytics",
+  "view": "candidates",
+  "projects": [
+    {
+      "id": "analytics",
+      "target": "Google Analytics",
+      "url": "https://analytics.google.com",
+      "kind": "web",
+      "status": "ready",
+      "verdict": "alternative",
+      "summary": "訪問、イベント、ダッシュボードは既存のオープンソースで足りるので、作り直す必要はありません。",
+      "candidates": [
+        { "name": "Umami", "license": "MIT", "url": "https://github.com/umami-software/umami", "replaces": "ダッシュボード付きのアクセス解析", "fit": "strong", "note": "アプリとデータベースが1コンテナ。カスタムイベント込み。" },
+        { "name": "Plausible", "license": "AGPL-3.0", "url": "https://github.com/plausible/analytics", "replaces": "Cookie なしの解析", "fit": "strong", "note": "AGPL: サービスとして提供するなら変更を公開します。" },
+        { "name": "Matomo", "license": "GPL-3.0", "url": "https://github.com/matomo-org/matomo", "replaces": "レポートが充実した解析", "fit": "partial", "note": "機能が多いぶん保守も増えます。" }
+      ],
+      "features": [
+        { "name": "ページビューの計測", "source": "public-docs", "evidence": "公開のタグ設定ガイド: ルート変更ごとに1回呼ぶ。", "build": "自前の /collect。サイト id、パス、参照元を受け取る。" },
+        { "name": "カスタムイベント", "source": "public-docs", "evidence": "イベントのドキュメント: 名前とパラメータ。", "build": "同じイベント表で、名前と最大20個のパラメータを検証。" },
+        { "name": "訪問ダッシュボード", "source": "public-ui", "evidence": "概要画面のスクリーンショット: 訪問者、ページ、参照元。", "build": "期間ごとの集計クエリ3本。" }
+      ],
+      "plan": [
+        { "step": "1", "text": "Docker 1個なら Umami、レポートを厚くするなら Plausible。" },
+        { "step": "2", "text": "今測っているイベントを書き出し、名前を固定する。" },
+        { "step": "3", "text": "現行ツールと2週間並行して数字を比べる。" }
+      ],
+      "risks": [
+        "元製品の計測スクリプトや画面の文言は再利用しない。",
+        "履歴は自動で移行しない。切り替え前に残すものを決める。"
+      ],
+      "sample": true,
+      "updatedAt": "2026-11-24T09:20:00Z"
+    },
+    {
+      "id": "design-clean-room",
+      "target": "Figma（社内で再実装）",
+      "url": "https://www.figma.com",
+      "kind": "app",
+      "status": "researching",
+      "verdict": "clean-room",
+      "summary": "Penpot で足ります。それでも自前で作るなら、自前のコードで実装する観察可能な挙動はこれです。",
+      "candidates": [
+        { "name": "Penpot", "license": "MPL-2.0", "url": "https://github.com/penpot/penpot", "replaces": "ブラウザでの共同デザイン", "fit": "strong", "note": "セルフホスト可。MPL はプロジェクト単位ではなくファイル単位。" }
+      ],
+      "features": [
+        { "name": "共有キャンバス", "source": "public-ui", "evidence": "複数人が同時に編集し、互いのカーソルが見える。", "build": "CRDT 文書1つと WebSocket のプレゼンス。" },
+        { "name": "再利用できるコンポーネント", "source": "public-docs", "evidence": "コンポーネントとバリアントのドキュメント。", "build": "マスター定義を参照するノードツリー。" }
+      ],
+      "plan": [
+        { "step": "1", "text": "まずキャンバス、図形、テキスト。コメントは後回し。" }
+      ],
+      "risks": [
+        ".fig は独自形式。内容をコピーするために解析しない。"
+      ],
+      "sample": true,
+      "updatedAt": "2026-11-25T16:05:00Z"
+    }
+  ]
+}

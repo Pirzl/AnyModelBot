@@ -1,0 +1,61 @@
+{
+  "title": "대안과 클린룸 재구현",
+  "selectedId": "analytics",
+  "view": "candidates",
+  "projects": [
+    {
+      "id": "analytics",
+      "target": "Google Analytics",
+      "url": "https://analytics.google.com",
+      "kind": "web",
+      "status": "ready",
+      "verdict": "alternative",
+      "summary": "방문, 이벤트, 대시보드는 이미 오픈소스로 충분해서 다시 만들 필요가 없습니다.",
+      "candidates": [
+        { "name": "Umami", "license": "MIT", "url": "https://github.com/umami-software/umami", "replaces": "대시보드가 있는 웹 분석", "fit": "strong", "note": "앱과 데이터베이스가 컨테이너 하나. 사용자 지정 이벤트 포함." },
+        { "name": "Plausible", "license": "AGPL-3.0", "url": "https://github.com/plausible/analytics", "replaces": "쿠키 없는 분석", "fit": "strong", "note": "AGPL: 서비스로 제공하면 변경 내용을 공개해야 합니다." },
+        { "name": "Matomo", "license": "GPL-3.0", "url": "https://github.com/matomo-org/matomo", "replaces": "보고서가 풍부한 분석", "fit": "partial", "note": "기능이 많은 만큼 유지보수도 늘어납니다." }
+      ],
+      "features": [
+        { "name": "페이지 조회 집계", "source": "public-docs", "evidence": "공개 태깅 가이드: 경로가 바뀔 때마다 한 번 호출.", "build": "자체 /collect 엔드포인트. 사이트 id, 경로, 참조를 받습니다." },
+        { "name": "사용자 지정 이벤트", "source": "public-docs", "evidence": "이벤트 문서: 이름과 매개변수.", "build": "같은 이벤트 테이블에서 이름과 최대 20개 매개변수를 검증." },
+        { "name": "방문 대시보드", "source": "public-ui", "evidence": "개요 화면 캡처: 방문자, 페이지, 유입원.", "build": "기간별 집계 쿼리 세 개." }
+      ],
+      "plan": [
+        { "step": "1", "text": "도커 이미지 하나면 Umami, 보고서가 더 필요하면 Plausible." },
+        { "step": "2", "text": "지금 측정하는 이벤트를 적고 이름을 고정합니다." },
+        { "step": "3", "text": "현재 도구와 2주간 나란히 돌려 숫자를 비교합니다." }
+      ],
+      "risks": [
+        "원 제품의 추적 스크립트와 화면 문구를 재사용하지 마세요.",
+        "기록은 저절로 이전되지 않습니다. 전환 전에 무엇을 남길지 정하세요."
+      ],
+      "sample": true,
+      "updatedAt": "2026-11-24T09:20:00Z"
+    },
+    {
+      "id": "design-clean-room",
+      "target": "Figma(사내 재구현)",
+      "url": "https://www.figma.com",
+      "kind": "app",
+      "status": "researching",
+      "verdict": "clean-room",
+      "summary": "Penpot이면 충분합니다. 그래도 직접 만들려면 자체 코드로 구현할 관찰 가능한 동작은 이렇습니다.",
+      "candidates": [
+        { "name": "Penpot", "license": "MPL-2.0", "url": "https://github.com/penpot/penpot", "replaces": "브라우저 협업 디자인", "fit": "strong", "note": "셀프 호스팅 가능. MPL은 프로젝트가 아니라 파일 단위." }
+      ],
+      "features": [
+        { "name": "공유 캔버스", "source": "public-ui", "evidence": "여러 명이 동시에 편집하고 서로의 커서를 봅니다.", "build": "CRDT 문서 하나와 WebSocket 프레즌스." },
+        { "name": "재사용 컴포넌트", "source": "public-docs", "evidence": "컴포넌트와 변형 문서.", "build": "마스터 정의를 참조하는 노드 트리." }
+      ],
+      "plan": [
+        { "step": "1", "text": "캔버스, 도형, 텍스트부터. 댓글은 나중에." }
+      ],
+      "risks": [
+        ".fig는 독점 형식입니다. 내용을 복사하려고 파싱하지 마세요."
+      ],
+      "sample": true,
+      "updatedAt": "2026-11-25T16:05:00Z"
+    }
+  ]
+}
