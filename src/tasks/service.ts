@@ -48,6 +48,7 @@ import type { ApprovalRow, Conversation, InputKind, RuleKind, RuleMode, RuleRow,
 import type { AttentionItem } from "./attention.js";
 import type { MySkill, MySkillEvent, MySkills } from "../skills/mine.js";
 import { logger } from "../log.js";
+import { emitWebhook } from "../webhooks/index.js";
 import { localParts, systemTimeZone } from "../domain/quiet.js";
 import { addTaskNote } from "../core/task-notes.js";
 import {
@@ -559,6 +560,13 @@ export class TaskService {
     this.addInput(task.id, "brief", text, true);
     this.enqueue(task, "launch");
     log.info("background task created", { bot: o.botId, task: id, conversationId: conv.id });
+    // 出站 webhook（webhooks/）：客户在 Svix 上按 eventType 订阅；没配 SVIX_API_KEY 就什么都不做
+    emitWebhook({
+      eventType: "task.created",
+      botId: task.botId,
+      eventId: `task-${task.id}-created`,
+      payload: this.webhookPayload(task),
+    });
     this.changed(id);
     this.pump();
     return { task };
@@ -1282,6 +1290,8 @@ export class TaskService {
     if (task && outcome === "done") this.store.updateTask(task.id, { endedAt: now, endReason: "done", updatedAt: now });
     else if (task) this.store.updateTask(task.id, { updatedAt: now });
     if (task && !task.handoffId && (outcome === "done" || outcome === "failed")) this.deliver(task, l.runId, outcome, report, error);
+    // 出站 webhook（webhooks/）：这次 run 的结局发给客户给这个机器人配的端点；没配 SVIX_API_KEY 就什么都不做
+    if (task && (outcome === "done" || outcome === "failed")) this.notifyWebhook(task, l.runId, outcome, report, error);
     // 做完了还没回答的提问：有默认回答的就是按默认做了（结果里说了），作废、撤回；失败了也一样（重试时它会再问）
     if (task && (outcome === "done" || outcome === "failed")) this.withdrawQuestions(task, outcome === "done" ? "default" : "failed");
     // 报 needs_you 时已经问了（report）；这里只是兜底（同一个 run 同一个问题不会问两次）
@@ -1309,6 +1319,42 @@ export class TaskService {
     l.capTimer = undefined;
     this.live.delete(l.runId);
     if (this.bySession.get(l.sessionId) === l) this.bySession.delete(l.sessionId);
+  }
+
+  // ---------- 出站 webhook ----------
+
+  /** 任务在 webhook 里的样子：只放客户要用的字段，不带说明和对话内容 */
+  private webhookPayload(task: TaskRow): Record<string, unknown> {
+    return {
+      task: { id: task.id, title: task.title, botId: task.botId, conversationId: task.conversationId, folder: task.folder, model: task.model },
+      at: this.now(),
+    };
+  }
+
+  /** 这次 run 的结局：成本、用量、结果那一条（截断），失败时带原因 */
+  private notifyWebhook(task: TaskRow, runId: string, outcome: "done" | "failed", report: TaskReport | undefined, error: string): void {
+    const run = this.store.getRun(runId);
+    emitWebhook({
+      eventType: outcome === "done" ? "task.finished" : "task.failed",
+      botId: task.botId,
+      // Svix 按它去重（24 小时）：同一个 run 重发不会发两遍；不能带「.」
+      eventId: `task-${task.id}-${runId}`,
+      payload: {
+        ...this.webhookPayload(task),
+        run: {
+          id: runId,
+          outcome,
+          costUsd: run?.costUsd ?? 0,
+          tokensIn: run?.tokensIn ?? 0,
+          tokensOut: run?.tokensOut ?? 0,
+          startedAt: run?.startedAt ?? 0,
+          endedAt: run?.endedAt ?? this.now(),
+        },
+        result: clip(oneLine(report?.message ?? ""), 500),
+        files: (report?.files ?? []).slice(0, 20),
+        ...(error ? { error: clip(oneLine(error), 500) } : {}),
+      },
+    });
   }
 
   // ---------- 送达 ----------
